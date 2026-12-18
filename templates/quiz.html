@@ -1,0 +1,474 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz and Fun Games - MindCare{% endblock %}
+
+{% block content %}
+<div class="quiz-container">
+    <div class="page-header">
+        <h1><i class="fas fa-gamepad"></i> Quiz and Fun Games</h1>
+        <p class="subtitle">Boost your knowledge and test your concentration with these brain games</p>
+    </div>
+
+    <div class="intro-section">
+        <h2>How Brain Games Help Mental Health</h2>
+        <p>Engaging in quizzes and brain games can help improve cognitive function, reduce stress, and provide a healthy
+            distraction from negative thoughts. Regular mental exercise helps keep your brain sharp and can even boost
+            your mood by stimulating the release of dopamine, the "feel-good" neurotransmitter.</p>
+    </div>
+
+    <div class="games-section">
+        <h2>Mental Health Quiz</h2>
+        <div class="quiz-game">
+            <div id="quiz-area">
+                <div class="quiz-question active" id="question-1">
+                    <h3>Question 1: What is the most common mental health disorder worldwide?</h3>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">Bipolar
+                                Disorder</label></div>
+                        <div class="option"><input type="radio" name="q1" value="b" id="q1b"><label
+                                for="q1b">Depression</label></div>
+                        <div class="option"><input type="radio" name="q1" value="c" id="q1c"><label
+                                for="q1c">Schizophrenia</label></div>
+                        <div class="option"><input type="radio" name="q1" value="d" id="q1d"><label for="q1d">Anxiety
+                                Disorders</label></div>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-2">
+                    <h3>Question 2: Which of these is NOT a healthy coping mechanism for stress?</h3>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">Regular
+                                exercise</label></div>
+                        <div class="option"><input type="radio" name="q2" value="b" id="q2b"><label
+                                for="q2b">Meditation</label></div>
+                        <div class="option"><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">Isolation
+                                from others</label></div>
+                        <div class="option"><input type="radio" name="q2" value="d" id="q2d"><label for="q2d">Deep
+                                breathing exercises</label></div>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-3">
+                    <h3>Question 3: What percentage of people worldwide will experience a mental health condition in
+                        their lifetime?</h3>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q3" value="a" id="q3a"><label
+                                for="q3a">10%</label></div>
+                        <div class="option"><input type="radio" name="q3" value="b" id="q3b"><label
+                                for="q3b">25%</label></div>
+                        <div class="option"><input type="radio" name="q3" value="c" id="q3c"><label
+                                for="q3c">50%</label></div>
+                        <div class="option"><input type="radio" name="q3" value="d" id="q3d"><label
+                                for="q3d">75%</label></div>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-4">
+                    <h3>Question 4: Which of these activities has been proven to boost mood?</h3>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">All of
+                                these</label></div>
+                        <div class="option"><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">Getting
+                                adequate sleep</label></div>
+                        <div class="option"><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">Physical
+                                exercise</label></div>
+                        <div class="option"><input type="radio" name="q4" value="d" id="q4d"><label for="q4d">Spending
+                                time in nature</label></div>
+                    </div>
+                </div>
+
+                <div class="quiz-question" id="question-5">
+                    <h3>Question 5: Which of these is a sign of good mental health?</h3>
+                    <div class="options">
+                        <div class="option"><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">Never
+                                feeling sad or anxious</label></div>
+                        <div class="option"><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">Being able
+                                to cope with life's challenges</label></div>
+                        <div class="option"><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">Always
+                                being happy</label></div>
+                        <div class="option"><input type="radio" name="q5" value="d" id="q5d"><label for="q5d">Avoiding
+                                difficult situations</label></div>
+                    </div>
+                </div>
+
+                <div id="quiz-results" class="quiz-question">
+                    <h3>Your Results</h3>
+                    <p>You scored: <span id="score">0</span> out of 5</p>
+                    <div id="feedback"></div>
+                    <button id="restart-quiz" class="btn btn-primary">Restart Quiz</button>
+                </div>
+
+                <div class="quiz-controls">
+                    <button id="prev-btn" class="btn btn-secondary" disabled>Previous</button>
+                    <button id="next-btn" class="btn btn-primary">Next</button>
+                    <button id="submit-btn" class="btn btn-success" style="display: none;">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="games-grid">
+        <h2>More Brain Games</h2>
+        <div class="game-cards">
+            <div class="game-card">
+                <div class="game-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Memory Match</h3>
+                <p>Test your memory by matching pairs of cards. Great for improving short-term memory and concentration.
+                </p>
+                <a href="{{ url_for('memory_match') }}" class="btn btn-primary">Play Now</a>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // Simple quiz implementation
+        const quizArea = document.getElementById('quiz-area');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const submitBtn = document.getElementById('submit-btn');
+        const restartBtn = document.getElementById('restart-quiz');
+        const scoreDisplay = document.getElementById('score');
+        const feedbackDisplay = document.getElementById('feedback');
+
+        // Get all question elements except the results container
+        const allQuestions = Array.from(document.querySelectorAll('.quiz-question')).filter(q => q.id !== 'quiz-results');
+        const resultsContainer = document.getElementById('quiz-results');
+
+        console.log('Quiz initialized with ' + allQuestions.length + ' questions');
+
+        // Correct answers
+        const correctAnswers = {
+            'q1': 'd', // Anxiety Disorders
+            'q2': 'c', // Isolation
+            'q3': 'b', // 25%
+            'q4': 'a', // All of these
+            'q5': 'b'  // Being able to cope
+        };
+
+        let currentIndex = 0;
+
+        // Make entire option divs clickable
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function () {
+                const radio = this.querySelector('input[type="radio"]');
+                if (radio) {
+                    radio.checked = true;
+
+                    // Update visual selection
+                    const allOptions = this.closest('.options').querySelectorAll('.option');
+                    allOptions.forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                }
+            });
+        });
+
+        // Function to display a specific question by index
+        function showQuestion(index) {
+            // Hide all questions first
+            allQuestions.forEach(q => q.classList.remove('active'));
+            resultsContainer.classList.remove('active');
+
+            if (index >= 0 && index < allQuestions.length) {
+                // Show the selected question
+                allQuestions[index].classList.add('active');
+
+                // Update button states
+                prevBtn.disabled = (index === 0);
+                prevBtn.style.display = 'inline-block';
+
+                if (index === allQuestions.length - 1) {
+                    // On last question, show submit button
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-block';
+                } else {
+                    // On regular questions, show next button
+                    nextBtn.style.display = 'inline-block';
+                    submitBtn.style.display = 'none';
+                }
+            } else if (index === allQuestions.length) {
+                // Show results
+                resultsContainer.classList.add('active');
+
+                // Hide navigation buttons
+                prevBtn.style.display = 'none';
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'none';
+            }
+
+            // Update current index
+            currentIndex = index;
+            console.log('Now showing question ' + (index + 1) + ' of ' + allQuestions.length);
+        }
+
+        // Function to calculate score
+        function calculateScore() {
+            let score = 0;
+
+            for (let i = 1; i <= allQuestions.length; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (selected && selected.value === correctAnswers[`q${i}`]) {
+                    score++;
+                }
+            }
+
+            return score;
+        }
+
+        // Function to display results
+        function showResults() {
+            const score = calculateScore();
+            scoreDisplay.textContent = score;
+
+            // Provide feedback based on score
+            if (score === allQuestions.length) {
+                feedbackDisplay.textContent = 'Excellent! You have a great understanding of mental health concepts!';
+            } else if (score >= Math.floor(allQuestions.length / 2)) {
+                feedbackDisplay.textContent = 'Good job! You have a solid foundation of mental health knowledge.';
+            } else {
+                feedbackDisplay.textContent = 'Keep learning! Mental health is a complex topic with many aspects to understand.';
+            }
+
+            // Show the results container
+            showQuestion(allQuestions.length);
+        }
+
+        // Button event listeners
+        prevBtn.addEventListener('click', function () {
+            if (currentIndex > 0) {
+                showQuestion(currentIndex - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', function () {
+            if (currentIndex < allQuestions.length - 1) {
+                showQuestion(currentIndex + 1);
+            }
+        });
+
+        submitBtn.addEventListener('click', function () {
+            showResults();
+        });
+
+        restartBtn.addEventListener('click', function () {
+            // Clear all selections
+            document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                radio.checked = false;
+            });
+            document.querySelectorAll('.option').forEach(option => {
+                option.classList.remove('selected');
+            });
+
+            // Return to first question
+            showQuestion(0);
+        });
+
+        // Initialize - show first question
+        showQuestion(0);
+
+        // Game buttons
+        document.querySelectorAll('.game-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                alert('This game will be available soon!');
+            });
+        });
+    });
+</script>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .quiz-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        color: var(--primary-color);
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: var(--text-color);
+        font-size: 1.2rem;
+    }
+
+    .intro-section {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+    }
+
+    .intro-section h2 {
+        color: var(--primary-color);
+        margin-bottom: 15px;
+    }
+
+    .intro-section p {
+        line-height: 1.6;
+        color: var(--text-color);
+    }
+
+    .games-section {
+        margin-bottom: 40px;
+    }
+
+    .games-section h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: var(--primary-color);
+    }
+
+    .quiz-game {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 30px;
+    }
+
+    .quiz-question {
+        display: none;
+    }
+
+    .quiz-question.active {
+        display: block;
+    }
+
+    .quiz-question h3 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    .options {
+        margin-bottom: 30px;
+    }
+
+    .option {
+        background-color: var(--background);
+        padding: 12px 20px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .option:hover {
+        background-color: #e8f0fe;
+    }
+
+    .option.selected {
+        background-color: #d1e3fa;
+        border-left: 3px solid var(--primary-color);
+    }
+
+    .option input[type="radio"] {
+        margin-right: 10px;
+    }
+
+    .option label {
+        cursor: pointer;
+        font-weight: normal;
+        color: var(--text-color);
+    }
+
+    .quiz-controls {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 20px;
+    }
+
+    #quiz-results {
+        text-align: center;
+    }
+
+    #feedback {
+        margin: 20px 0;
+        font-size: 1.1rem;
+        color: var(--text-color);
+    }
+
+    .games-grid h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: var(--primary-color);
+    }
+
+    .game-cards {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 25px;
+        justify-content: center;
+    }
+
+    .game-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        padding: 25px;
+        flex: 1;
+        min-width: 300px;
+        max-width: 350px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .game-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .game-icon {
+        font-size: 3rem;
+        color: var(--primary-color);
+        margin-bottom: 15px;
+    }
+
+    .game-card h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .game-card p {
+        color: var(--text-color);
+        margin-bottom: 20px;
+    }
+
+    .game-btn {
+        width: 100%;
+    }
+
+    @media (max-width: 768px) {
+        .game-cards {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .game-card {
+            width: 100%;
+            max-width: none;
+        }
+
+        .quiz-controls {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-controls button {
+            width: 100%;
+        }
+    }
+</style>
+{% endblock %}

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find The Ball</title>
+    <style>
+        body {
+            text-align: center;
+            background-color: lightblue;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        h1, h2, .start-btn, #message, #win-message, #retry {
+            margin: 10px 0;
+        }
+        .container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            width: 300px;
+            height: 150px;
+        }
+        .cup {
+            width: 80px;
+            height: 120px;
+            background-color: blue;
+            position: absolute;
+            border-radius: 10px 10px 0 0;
+            cursor: pointer;
+            transition: left 0.8s ease-in-out;
+        }
+        .ball {
+            width: 30px;
+            height: 30px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+        }
+        .hidden {
+            display: none;
+        }
+        .game-over {
+            font-size: 24px;
+            color: red;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .win-message {
+            font-size: 24px;
+            color: green;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+        .start-btn {
+            padding: 10px 20px;
+            font-size: 18px;
+            background-color: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        .start-btn:hover {
+            background-color: darkgreen;
+        }
+        #retry {
+            background-color: yellow;
+            padding: 10px 20px;
+            font-size: 18px;
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Find The Ball</h1>
+    <h2>Level 1</h2>
+    <button id="start" class="start-btn" onclick="startGame()">Start Game</button>
+    <div class="container hidden" id="game-container">
+        <div class="cup" id="cup0" style="left: 0px;" onclick="checkCup(0)"></div>
+        <div class="cup" id="cup1" style="left: 110px;" onclick="checkCup(1)"></div>
+        <div class="cup" id="cup2" style="left: 220px;" onclick="checkCup(2)">
+            <div class="ball"></div>
+        </div>
+    </div>
+    <p id="message" class="game-over hidden">Game Over</p>
+    <p id="win-message" class="win-message hidden">You Won!</p>
+    <button id="retry" class="hidden" onclick="restartGame()">Play Again</button>
+    
+    <script>
+        let gameOver = false;
+        let positions = [0, 110, 220];
+        let cupElements = document.querySelectorAll(".cup");
+        let ball = document.querySelector(".ball");
+        
+        function startGame() {
+            document.getElementById("start").classList.add("hidden");
+            document.getElementById("game-container").classList.remove("hidden");
+            showBallBriefly();
+        }
+        
+        function showBallBriefly() {
+            ball.style.display = "block";
+            setTimeout(() => {
+                ball.style.display = "none";
+                shuffleCups();
+            }, 1000);
+        }
+        
+        function shuffleCups() {
+            let moves = 5;
+            let shuffleSequence = setInterval(() => {
+                let i = Math.floor(Math.random() * 3);
+                let j = Math.floor(Math.random() * 3);
+                while (i === j) j = Math.floor(Math.random() * 3);
+                
+                swapPositions(i, j);
+                
+                moves--;
+                if (moves === 0) clearInterval(shuffleSequence);
+            }, 1000);
+        }
+        
+        function swapPositions(i, j) {
+            let tempPos = positions[i];
+            positions[i] = positions[j];
+            positions[j] = tempPos;
+            
+            cupElements[i].style.left = positions[i] + "px";
+            cupElements[j].style.left = positions[j] + "px";
+        }
+        
+        function checkCup(index) {
+            if (gameOver) return;
+            const message = document.getElementById("message");
+            const winMessage = document.getElementById("win-message");
+            const retry = document.getElementById("retry");
+            
+            let ballIndex = positions.indexOf(220);
+            if (index === ballIndex) {
+                ball.style.display = "block";
+                winMessage.classList.remove("hidden");
+            } else {
+                cupElements[index].style.transform = "translateY(-30px)";
+                setTimeout(() => {
+                    cupElements[index].style.transform = "translateY(0)";
+                }, 500);
+                message.classList.remove("hidden");
+            }
+            retry.classList.remove("hidden");
+            gameOver = true;
+        }
+        
+        function restartGame() {
+            location.reload();
+        }
+    </script>
+</body>
+</html>

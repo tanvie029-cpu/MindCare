@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz and Fun Games</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            margin: 0;
+            background-color: #e0f2f7; /* Light blue background */
+            color: #333;
+            background-image: url('https://png.pngtree.com/png-clipart/20230925/original/pngtree-abstract-vector-background-art-fun-background-vector-png-image_12687965.png'); /* Replace with your image path */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .hero {
+            background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+            color: #3498db; /* Blue text */
+            padding: 20px 40px;
+            text-align: center;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            margin-top: 50px;
+            margin-bottom: 30px;
+        }
+
+        .hero h1 {
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+
+        .hero p {
+            font-size: 1em;
+            color: #555;
+        }
+
+        .games-container {
+            display: flex;
+            gap: 30px;
+            padding: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            width: 90%;
+        }
+
+        .game-card {
+            background-color: rgba(255, 255, 255, 0.95); /* Semi-transparent white cards */
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+            width: 300px; /* Adjust as needed */
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .game-card img {
+            width: 100%;
+            display: block;
+            height: auto;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .game-card-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .game-card h3 {
+            margin-top: 0;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+            color: #333;
+        }
+
+        .game-card a {
+            display: inline-block;
+            background-color: #3498db; /* Blue button */
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .game-card a:hover {
+            background-color: #2980b9;
+        }
+
+        /* Basic footer styling (adjust as needed) */
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: #777;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>Quiz and Fun Games</h1>
+        <p>Find the ways to improve your attention and focus on things that matter. We have all the tools, the greatest and the best.</p>
+    </div>
+
+    <div class="games-container">
+        <div class="game-card">
+            <img src="https://img.freepik.com/premium-vector/quiz-comic-pop-art-style-quiz-brainy-game-word-vector-illustration-design_180786-81.jpg?w=2000" alt="Fun Quizzes">
+            <div class="game-card-content">
+                <h3>Fun Quizzes</h3>
+                <a href="quiz.html">Start Quiz</a>
+            </div>
+        </div>
+
+        <div class="game-card">
+            <img src="https://i5.walmartimages.com/asr/2f806d6a-5fe3-4df9-9355-4bff237880a4_1.de1b2cd27873284ed54169ea884f86d1.jpeg" alt="Find The Ball">
+            <div class="game-card-content">
+                <h3>Find The Ball</h3>
+                <a href="game.html">Play Game</a>   
+            </div>
+        </div>
+
+        </div>
+
+    <footer>
+        &copy; 2025 Quiz and Fun Games
+    </footer>
+
+    <script>
+        // You would add JavaScript here for interactive elements
+        console.log("JavaScript for interactivity will go here.");
+    </script>
+</body>
+</html>

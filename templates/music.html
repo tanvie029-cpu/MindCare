@@ -1,0 +1,573 @@
+{% extends "base.html" %}
+
+{% block title %}Music Therapy - MindCare{% endblock %}
+
+{% block content %}
+<div class="music-container">
+    <div class="page-header">
+        <h1><i class="fas fa-music"></i> Music Therapy</h1>
+        <p class="subtitle">Improve your mood with the healing power of music</p>
+    </div>
+
+    <div class="intro-section">
+        <h2>How Music Affects Your Mental Health</h2>
+        <p>Music therapy is a clinical and evidence-based practice that uses music interventions to accomplish individualized goals. Research shows that listening to music can reduce anxiety, blood pressure, and pain as well as improve sleep quality, mood, mental alertness, and memory.</p>
+    </div>
+
+    <div class="category-section">
+        <h2>Mood-Based Playlists</h2>
+        <div class="playlist-carousel-container">
+            <div class="playlist-carousel">
+                <div class="carousel-slides">
+                    <div class="playlist-slide active" data-mood="happy">
+                        <div class="playlist-card" style="background-image: url('{{ url_for('static', filename='images/happy-bg.jpg') }}');">
+                            <div class="playlist-content">
+                                <h3>For Happiness</h3>
+                                <button class="play-button" data-audio="{{ url_for('static', filename='audio/peacefulwaves.mp3') }}">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="playlist-slide" data-mood="relaxation">
+                        <div class="playlist-card" style="background-image: url('{{ url_for('static', filename='images/relax-bg.jpg') }}');">
+                            <div class="playlist-content">
+                                <h3>For Relaxation</h3>
+                                <button class="play-button" data-audio="{{ url_for('static', filename='audio/our-memories-313882.mp3') }}">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="playlist-slide" data-mood="focus">
+                        <div class="playlist-card" style="background-image: url('{{ url_for('static', filename='images/focus-bg.jpg') }}');">
+                            <div class="playlist-content">
+                                <h3>For Focus</h3>
+                                <button class="play-button" data-audio="{{ url_for('static', filename='audio/soft-piano-music-312509.mp3') }}">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Carousel Navigation -->
+                <button class="carousel-prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-next"><i class="fas fa-chevron-right"></i></button>
+                
+                <!-- Carousel Indicators -->
+                <div class="carousel-indicators">
+                    <span class="indicator active" data-slide="0"></span>
+                    <span class="indicator" data-slide="1"></span>
+                    <span class="indicator" data-slide="2"></span>
+                </div>
+                
+                <!-- Fullscreen Toggle -->
+                <button class="fullscreen-toggle"><i class="fas fa-expand"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <div class="tips-section">
+        <h2>Tips for Music Therapy</h2>
+        <ul class="tips-list">
+            <li>
+                <i class="fas fa-headphones-alt"></i>
+                <div class="tip-content">
+                    <h3>Create a dedicated listening space</h3>
+                    <p>Find a quiet, comfortable place where you can fully immerse yourself in the music.</p>
+                </div>
+            </li>
+            <li>
+                <i class="fas fa-heart"></i>
+                <div class="tip-content">
+                    <h3>Choose music that resonates with you</h3>
+                    <p>Personal connection to the music can enhance its therapeutic effects.</p>
+                </div>
+            </li>
+            <li>
+                <i class="fas fa-clock"></i>
+                <div class="tip-content">
+                    <h3>Set aside dedicated time</h3>
+                    <p>Even 15-20 minutes of focused listening can have significant benefits.</p>
+                </div>
+            </li>
+            <li>
+                <i class="fas fa-lightbulb"></i>
+                <div class="tip-content">
+                    <h3>Be mindful while listening</h3>
+                    <p>Pay attention to how the music affects your body, emotions, and thoughts.</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<!-- Hidden audio element that will be controlled by the play buttons -->
+<audio id="music-player"></audio>
+
+<!-- Fullscreen background overlay when playing music -->
+<div id="music-background" class="fullscreen-music-bg">
+    <div class="music-info">
+        <h3 id="playing-title">Now Playing</h3>
+        <button id="close-fullscreen" class="close-btn"><i class="fas fa-times"></i></button>
+    </div>
+</div>
+
+<!-- Overlay for fullscreen carousel -->
+<div id="carousel-overlay" class="carousel-overlay"></div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Audio player elements
+    const musicPlayer = document.getElementById('music-player');
+    const musicBackground = document.getElementById('music-background');
+    const playingTitle = document.getElementById('playing-title');
+    const closeFullscreenBtn = document.getElementById('close-fullscreen');
+    
+    // Carousel elements
+    const carousel = document.querySelector('.playlist-carousel');
+    const slides = document.querySelectorAll('.playlist-slide');
+    const prevButton = document.querySelector('.carousel-prev');
+    const nextButton = document.querySelector('.carousel-next');
+    const indicators = document.querySelectorAll('.indicator');
+    const fullscreenToggle = document.querySelector('.fullscreen-toggle');
+    const carouselContainer = document.querySelector('.playlist-carousel-container');
+    const carouselOverlay = document.getElementById('carousel-overlay');
+    
+    let currentSlide = 0;
+    let isFullscreen = false;
+    
+    // Initialize carousel
+    showSlide(currentSlide);
+    
+    // Function to play music
+    function playMusic(audioSrc, title) {
+        musicPlayer.src = audioSrc;
+        musicPlayer.play();
+        playingTitle.textContent = "Now Playing: " + title;
+        musicBackground.classList.add('active');
+        
+        // Add the appropriate mood class for background styling
+        const activeMood = document.querySelector('.playlist-slide.active').getAttribute('data-mood');
+        musicBackground.className = 'fullscreen-music-bg active';
+        if (document.fullscreenEnabled) {
+            musicBackground.requestFullscreen().catch(err => {
+                console.log('Error attempting to enable fullscreen:', err);
+            });
+        }
+        musicBackground.classList.add(activeMood);
+    }
+    
+    // Add click event to all play buttons
+    document.querySelectorAll('.play-button').forEach(button => {
+        button.addEventListener('click', function() {
+            const audioSrc = this.getAttribute('data-audio');
+            const title = this.closest('.playlist-content').querySelector('h3').textContent;
+            playMusic(audioSrc, title);
+        });
+    });
+    
+    // Close fullscreen music view
+    closeFullscreenBtn.addEventListener('click', function() {
+        musicBackground.classList.remove('active');
+        musicPlayer.pause();
+        if (document.fullscreenElement) {
+            document.exitFullscreen().catch(err => {
+                console.log('Error attempting to exit fullscreen:', err);
+            });
+        }
+    });
+    
+    // Show a specific slide
+    function showSlide(n) {
+        // Make sure n is within bounds
+        currentSlide = (n + slides.length) % slides.length;
+        
+        // Remove active class from all slides
+        slides.forEach(slide => {
+            slide.classList.remove('active');
+        });
+        
+        // Update indicators
+        indicators.forEach(indicator => {
+            indicator.classList.remove('active');
+        });
+        
+        // Show the current slide and indicator
+        slides[currentSlide].classList.add('active');
+        indicators[currentSlide].classList.add('active');
+        
+        console.log('Showing slide:', currentSlide);
+    }
+    
+    // Previous slide button
+    prevButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSlide(currentSlide - 1);
+    });
+    
+    // Next slide button
+    nextButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        showSlide(currentSlide + 1);
+    });
+    
+    // Indicator clicks
+    indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', function() {
+            showSlide(index);
+        });
+    });
+    
+    // Toggle fullscreen
+    fullscreenToggle.addEventListener('click', function(e) {
+        e.preventDefault();
+        isFullscreen = !isFullscreen;
+        
+        if (isFullscreen) {
+            carouselContainer.classList.add('fullscreen');
+            carouselOverlay.classList.add('active');
+            fullscreenToggle.innerHTML = '<i class="fas fa-compress"></i>';
+        } else {
+            carouselContainer.classList.remove('fullscreen');
+            carouselOverlay.classList.remove('active');
+            fullscreenToggle.innerHTML = '<i class="fas fa-expand"></i>';
+        }
+    });
+    
+    // Close fullscreen when clicking outside
+    carouselOverlay.addEventListener('click', function() {
+        if (isFullscreen) {
+            isFullscreen = false;
+            carouselContainer.classList.remove('fullscreen');
+            carouselOverlay.classList.remove('active');
+            fullscreenToggle.innerHTML = '<i class="fas fa-expand"></i>';
+        }
+    });
+    
+    // Initialize by displaying the first slide
+    document.querySelector('.playlist-slide').classList.add('active');
+    document.querySelector('.indicator').classList.add('active');
+});
+</script>
+
+<style>
+/* Base styles for the music page */
+.music-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.page-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.page-header h1 {
+    font-size: 2.5rem;
+    color: var(--primary-color);
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: var(--secondary-color);
+}
+
+.intro-section {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+}
+
+.category-section {
+    margin-bottom: 40px;
+}
+
+.category-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Carousel styles */
+.playlist-carousel-container {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.playlist-carousel {
+    position: relative;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.carousel-slides {
+    position: relative;
+    height: 300px;
+}
+
+.playlist-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease;
+    display: none;
+}
+
+.playlist-slide.active {
+    opacity: 1;
+    display: block;
+}
+
+.playlist-card {
+    height: 100%;
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    color: white;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: flex-end;
+}
+
+.playlist-content {
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.playlist-content h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+}
+
+.play-button {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.play-button:hover {
+    transform: scale(1.1);
+    background-color: var(--accent-color);
+}
+
+/* Carousel Navigation */
+.carousel-prev, .carousel-next {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-prev {
+    left: 10px;
+}
+
+.carousel-next {
+    right: 10px;
+}
+
+.carousel-indicators {
+    position: absolute;
+    bottom: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 8px;
+    z-index: 10;
+}
+
+.indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5);
+    cursor: pointer;
+}
+
+.indicator.active {
+    background-color: white;
+}
+
+.fullscreen-toggle {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Fullscreen mode */
+.playlist-carousel-container.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1000;
+    border-radius: 0;
+}
+
+.carousel-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    z-index: 999;
+    display: none;
+}
+
+.carousel-overlay.active {
+    display: block;
+}
+
+/* Music background */
+.fullscreen-music-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1001;
+    display: none;
+}
+
+.fullscreen-music-bg.active {
+    display: block;
+}
+
+.fullscreen-music-bg.happy {
+    background: url("{{ url_for('static', filename='images/happy-bg.jpg') }}") center/cover no-repeat;
+}
+
+.fullscreen-music-bg.relaxation {
+    background: url("{{ url_for('static', filename='images/relax-bg.jpg') }}") center/cover no-repeat;
+}
+
+.fullscreen-music-bg.focus {
+    background: url("{{ url_for('static', filename='images/focus-bg.jpg') }}") center/cover no-repeat;
+}
+
+.music-info {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    color: white;
+    padding: 20px;
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+/* Tips section */
+.tips-section {
+    background-color: #f8f9fa;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.tips-section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.tips-list li {
+    display: flex;
+    background-color: white;
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tips-list i {
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-right: 15px;
+}
+
+.tip-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.2rem;
+    color: var(--primary-color);
+}
+
+.tip-content p {
+    margin: 0;
+    color: var(--text-color);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .playlist-carousel-container.fullscreen .carousel-slides {
+        height: 100vh;
+    }
+    
+    .tips-list {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+{% endblock %}

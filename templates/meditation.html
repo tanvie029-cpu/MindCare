@@ -1,0 +1,633 @@
+{% extends 'base.html' %}
+
+{% block title %}Meditation - MindCare{% endblock %}
+
+{% block content %}
+<div class="meditation-page">
+    <header class="meditation-header">
+        <h1>Meditation Center</h1>
+        <p>Take a moment for yourself. Regular meditation can improve focus, reduce stress, and enhance overall well-being.</p>
+    </header>
+
+    <section class="meditation-options">
+        <h2>Choose a Meditation</h2>
+        <div class="meditation-grid">
+            <div class="meditation-card" data-type="breathing">
+                <div class="card-icon">
+                    <i class="fas fa-wind"></i>
+                </div>
+                <h3>Breathing Exercise</h3>
+                <p>Focus on your breath to calm your mind and reduce anxiety.</p>
+                <div class="duration-buttons">
+                    <button class="duration-btn" data-duration="3">3 min</button>
+                    <button class="duration-btn" data-duration="5">5 min</button>
+                    <button class="duration-btn" data-duration="10">10 min</button>
+                </div>
+            </div>
+
+            <div class="meditation-card" data-type="mindfulness">
+                <div class="card-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Mindfulness Meditation</h3>
+                <p>Bring awareness to the present moment without judgment.</p>
+                <div class="duration-buttons">
+                    <button class="duration-btn" data-duration="5">5 min</button>
+                    <button class="duration-btn" data-duration="10">10 min</button>
+                    <button class="duration-btn" data-duration="15">15 min</button>
+                </div>
+            </div>
+
+            <div class="meditation-card" data-type="bodyscan">
+                <div class="card-icon">
+                    <i class="fas fa-heartbeat"></i>
+                </div>
+                <h3>Body Scan</h3>
+                <p>Progressive relaxation technique to release tension throughout your body.</p>
+                <div class="duration-buttons">
+                    <button class="duration-btn" data-duration="7">7 min</button>
+                    <button class="duration-btn" data-duration="12">12 min</button>
+                    <button class="duration-btn" data-duration="20">20 min</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="session-area" class="meditation-session" style="display: none;">
+        <div class="session-container">
+            <h2 id="session-title">Meditation Session</h2>
+            
+            <div class="timer-container">
+                <div class="timer" id="timer">00:00</div>
+                <div class="progress-ring">
+                    <svg width="160" height="160">
+                        <circle class="progress-ring-circle-bg" cx="80" cy="80" r="70"></circle>
+                        <circle class="progress-ring-circle" id="progress-ring" cx="80" cy="80" r="70"></circle>
+                    </svg>
+                </div>
+            </div>
+            
+            <div id="breathing-guide" style="display: none;">
+                <div class="breathing-circle">
+                    <div class="breathing-text">Breathe</div>
+                </div>
+                <p class="breathing-instruction">Inhale... Hold... Exhale...</p>
+            </div>
+            
+            <div class="session-controls">
+                <button id="pause-btn" class="control-btn">
+                    <i class="fas fa-pause"></i> Pause
+                </button>
+                <button id="stop-btn" class="control-btn">
+                    <i class="fas fa-stop"></i> Stop
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="session-complete" class="session-complete" style="display: none;">
+        <h2>Session Complete</h2>
+        <p>Great job! How do you feel now?</p>
+        
+        <div class="mood-selection">
+            <button class="mood-btn" data-mood="calm">
+                <i class="fas fa-smile"></i> Calm
+            </button>
+            <button class="mood-btn" data-mood="relaxed">
+                <i class="fas fa-grin-alt"></i> Relaxed
+            </button>
+            <button class="mood-btn" data-mood="refreshed">
+                <i class="fas fa-laugh"></i> Refreshed
+            </button>
+            <button class="mood-btn" data-mood="focused">
+                <i class="fas fa-lightbulb"></i> Focused
+            </button>
+            <button class="mood-btn" data-mood="tired">
+                <i class="fas fa-tired"></i> Tired
+            </button>
+        </div>
+        
+        <button id="save-session-btn" class="save-btn" disabled>Save Session</button>
+    </section>
+</div>
+
+<style>
+    .meditation-page {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem;
+    }
+    
+    .meditation-header {
+        text-align: center;
+        margin-bottom: 2.5rem;
+    }
+    
+    .meditation-header h1 {
+        font-size: 2.5rem;
+        color: #3a7ca5;
+        margin-bottom: 0.5rem;
+    }
+    
+    .meditation-header p {
+        font-size: 1.1rem;
+        color: #666;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+    
+    .meditation-options h2, 
+    .session-complete h2 {
+        text-align: center;
+        color: #3a7ca5;
+        margin-bottom: 1.5rem;
+    }
+    
+    .meditation-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .meditation-card {
+        background-color: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 1.5rem;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .meditation-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    .card-icon {
+        font-size: 2.5rem;
+        color: #3a7ca5;
+        margin-bottom: 1rem;
+        text-align: center;
+    }
+    
+    .meditation-card h3 {
+        font-size: 1.3rem;
+        color: #333;
+        margin-bottom: 0.5rem;
+        text-align: center;
+    }
+    
+    .meditation-card p {
+        color: #666;
+        font-size: 0.95rem;
+        margin-bottom: 1.2rem;
+        text-align: center;
+    }
+    
+    .duration-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .duration-btn {
+        background-color: #e6f2f9;
+        border: none;
+        border-radius: 20px;
+        color: #3a7ca5;
+        padding: 0.4rem 0.8rem;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .duration-btn:hover {
+        background-color: #3a7ca5;
+        color: white;
+    }
+    
+    .meditation-session {
+        background-color: #f9f9f9;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+        text-align: center;
+    }
+    
+    .session-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .timer-container {
+        position: relative;
+        margin: 2rem auto;
+        width: 160px;
+        height: 160px;
+    }
+    
+    .timer {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 2rem;
+        font-weight: bold;
+        color: #3a7ca5;
+    }
+    
+    .progress-ring-circle-bg {
+        fill: transparent;
+        stroke: #e6f2f9;
+        stroke-width: 8px;
+    }
+    
+    .progress-ring-circle {
+        fill: transparent;
+        stroke: #3a7ca5;
+        stroke-width: 8px;
+        stroke-dasharray: 440;
+        stroke-dashoffset: 440;
+        transform: rotate(-90deg);
+        transform-origin: 50% 50%;
+        transition: stroke-dashoffset 0.3s;
+    }
+    
+    .session-controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+        margin-top: 2rem;
+    }
+    
+    .control-btn {
+        background-color: #3a7ca5;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .control-btn:hover {
+        background-color: #2a5a7a;
+    }
+    
+    #pause-btn.paused {
+        background-color: #4CAF50;
+    }
+    
+    #pause-btn.paused i:before {
+        content: "\f04b"; /* play icon */
+    }
+    
+    .breathing-circle {
+        width: 150px;
+        height: 150px;
+        background-color: rgba(58, 124, 165, 0.1);
+        border-radius: 50%;
+        margin: 1.5rem auto;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: breathing 10s infinite;
+    }
+    
+    .breathing-text {
+        color: #3a7ca5;
+        font-size: 1.2rem;
+        font-weight: 500;
+    }
+    
+    .breathing-instruction {
+        color: #666;
+        font-size: 1rem;
+        margin-top: 1rem;
+    }
+    
+    @keyframes breathing {
+        0%, 100% { transform: scale(1); }
+        25% { transform: scale(1.3); }
+        50% { transform: scale(1.3); }
+        75% { transform: scale(1); }
+    }
+    
+    .session-complete {
+        text-align: center;
+        background-color: #f9f9f9;
+        border-radius: 12px;
+        padding: 2rem;
+        margin-bottom: 3rem;
+    }
+    
+    .session-complete p {
+        color: #666;
+        margin-bottom: 1.5rem;
+    }
+    
+    .mood-selection {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+        margin-bottom: 2rem;
+    }
+    
+    .mood-btn {
+        background-color: #f0f0f0;
+        border: none;
+        border-radius: 30px;
+        padding: 0.7rem 1.2rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .mood-btn:hover {
+        background-color: #e0e0e0;
+    }
+    
+    .mood-btn.selected {
+        background-color: #3a7ca5;
+        color: white;
+    }
+    
+    .save-btn {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 30px;
+        padding: 0.8rem 2rem;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+    
+    .save-btn:hover:not([disabled]) {
+        background-color: #3d8b40;
+    }
+    
+    .save-btn[disabled] {
+        background-color: #cccccc;
+        cursor: not-allowed;
+    }
+    
+    @media (max-width: 768px) {
+        .meditation-page {
+            padding: 1rem;
+        }
+        
+        .meditation-header h1 {
+            font-size: 2rem;
+        }
+        
+        .meditation-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // DOM Elements
+    const meditationCards = document.querySelectorAll('.meditation-card');
+    const sessionArea = document.getElementById('session-area');
+    const sessionTitle = document.getElementById('session-title');
+    const timerEl = document.getElementById('timer');
+    const progressRing = document.getElementById('progress-ring');
+    const pauseBtn = document.getElementById('pause-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const sessionComplete = document.getElementById('session-complete');
+    const moodBtns = document.querySelectorAll('.mood-btn');
+    const saveSessionBtn = document.getElementById('save-session-btn');
+    const breathingGuide = document.getElementById('breathing-guide');
+    
+    // Meditation state
+    let meditationType = null;
+    let meditationDuration = 0;
+    let selectedMood = null;
+    let timerInterval = null;
+    let seconds = 0;
+    let totalSeconds = 0;
+    let isPaused = false;
+    let circleLength = 2 * Math.PI * 70; // Circumference of the circle
+    
+    // Set up meditation cards
+    meditationCards.forEach(card => {
+        const durationBtns = card.querySelectorAll('.duration-btn');
+        
+        durationBtns.forEach(btn => {
+            btn.addEventListener('click', function(event) {
+                event.stopPropagation();
+                
+                meditationType = card.dataset.type;
+                meditationDuration = parseInt(this.dataset.duration);
+                totalSeconds = meditationDuration * 60;
+                
+                startMeditation();
+            });
+        });
+    });
+    
+    // Pause/resume button
+    pauseBtn.addEventListener('click', function() {
+        if (isPaused) {
+            resumeMeditation();
+        } else {
+            pauseMeditation();
+        }
+    });
+    
+    // Stop button
+    stopBtn.addEventListener('click', function() {
+        stopMeditation();
+    });
+    
+    // Mood selection
+    moodBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            moodBtns.forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+            selectedMood = this.dataset.mood;
+            saveSessionBtn.disabled = false;
+        });
+    });
+    
+    // Save session
+    saveSessionBtn.addEventListener('click', function() {
+        if (!selectedMood) return;
+        
+        const sessionData = {
+            type: meditationType,
+            duration: meditationDuration,
+            mood: selectedMood,
+            date: new Date().toISOString()
+        };
+        
+        saveMeditationSession(sessionData);
+    });
+    
+    // Start meditation session
+    function startMeditation() {
+        // Reset state
+        seconds = 0;
+        isPaused = false;
+        
+        // Update UI
+        progressRing.style.strokeDashoffset = circleLength;
+        sessionTitle.textContent = getSessionTitle();
+        
+        // Show breathing guide for breathing exercise
+        if (meditationType === 'breathing') {
+            breathingGuide.style.display = 'block';
+        } else {
+            breathingGuide.style.display = 'none';
+        }
+        
+        // Show session area
+        sessionArea.style.display = 'block';
+        sessionComplete.style.display = 'none';
+        
+        // Reset pause button
+        pauseBtn.classList.remove('paused');
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+        
+        // Start timer
+        startTimer();
+        
+        // Scroll to session area
+        sessionArea.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Start timer
+    function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        
+        timerInterval = setInterval(function() {
+            seconds++;
+            
+            // Update timer display
+            updateTimerDisplay();
+            
+            // Update progress ring
+            updateProgressRing();
+            
+            // Check if meditation is complete
+            if (seconds >= totalSeconds) {
+                completeMeditation();
+            }
+        }, 1000);
+    }
+    
+    // Pause meditation
+    function pauseMeditation() {
+        clearInterval(timerInterval);
+        isPaused = true;
+        pauseBtn.classList.add('paused');
+        pauseBtn.innerHTML = '<i class="fas fa-play"></i> Resume';
+    }
+    
+    // Resume meditation
+    function resumeMeditation() {
+        startTimer();
+        isPaused = false;
+        pauseBtn.classList.remove('paused');
+        pauseBtn.innerHTML = '<i class="fas fa-pause"></i> Pause';
+    }
+    
+    // Stop meditation
+    function stopMeditation() {
+        clearInterval(timerInterval);
+        
+        // Only complete if we've done at least 30 seconds
+        if (seconds >= 30) {
+            completeMeditation();
+        } else {
+            // Just hide the session area
+            sessionArea.style.display = 'none';
+        }
+    }
+    
+    // Complete meditation
+    function completeMeditation() {
+        clearInterval(timerInterval);
+        
+        // Reset mood selection
+        moodBtns.forEach(btn => btn.classList.remove('selected'));
+        selectedMood = null;
+        saveSessionBtn.disabled = true;
+        
+        // Update UI
+        sessionArea.style.display = 'none';
+        sessionComplete.style.display = 'block';
+        
+        // Scroll to completion section
+        sessionComplete.scrollIntoView({ behavior: 'smooth' });
+    }
+    
+    // Update timer display
+    function updateTimerDisplay() {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+        
+        timerEl.textContent = `${pad(minutes)}:${pad(remainingSeconds)}`;
+    }
+    
+    // Update progress ring
+    function updateProgressRing() {
+        const percentage = seconds / totalSeconds;
+        const offset = circleLength - (circleLength * percentage);
+        progressRing.style.strokeDashoffset = offset;
+    }
+    
+    // Get session title based on meditation type
+    function getSessionTitle() {
+        switch(meditationType) {
+            case 'breathing':
+                return `Breathing Exercise (${meditationDuration} min)`;
+            case 'mindfulness':
+                return `Mindfulness Meditation (${meditationDuration} min)`;
+            case 'bodyscan':
+                return `Body Scan (${meditationDuration} min)`;
+            default:
+                return `Meditation (${meditationDuration} min)`;
+        }
+    }
+    
+    // Save meditation session to the server
+    function saveMeditationSession(data) {
+        fetch('/save-meditation', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(data)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                // Show success message
+                alert('Meditation session saved successfully!');
+                
+                // Reset UI
+                sessionComplete.style.display = 'none';
+            } else {
+                alert('Error: ' + data.message);
+            }
+        })
+        .catch(error => {
+            console.error('Error saving meditation session:', error);
+            alert('Failed to save meditation session. Please try again.');
+        });
+    }
+    
+    // Utility function to pad numbers with leading zeros
+    function pad(num) {
+        return num.toString().padStart(2, '0');
+    }
+});
+</script>
+{% endblock %} 

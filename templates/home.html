@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome to MindCare{% endblock %}
+
+{% block content %}
+<div class="home-container">
+    <div class="hero-section">
+        <h1><i class="fas fa-brain"></i> Welcome to MindCare</h1>
+        <p class="hero-text">Your personal mental health companion. Track your journey, manage stress, and maintain emotional well-being.</p>
+        {% if not current_user.is_authenticated %}
+            <div class="cta-buttons">
+                <a href="{{ url_for('register') }}" class="btn btn-primary">
+                    <i class="fas fa-user-plus"></i> Get Started
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-secondary">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="features-grid">
+        <div class="feature-card">
+            <i class="fas fa-book"></i>
+            <h3>Journal</h3>
+            <p>Record your thoughts, feelings, and experiences in a private digital journal.</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-robot"></i>
+            <h3>Mindcare chatbot</h3>
+            <p>Talk freely with your friendly chatbot.</p>
+        </div>
+        
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .home-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    .hero-section {
+        text-align: center;
+        margin-bottom: 60px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5em;
+        color: var(--text-color);
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .hero-section i {
+        color: var(--primary-color);
+    }
+
+    .hero-text {
+        font-size: 1.2em;
+        color: var(--light-text);
+        max-width: 600px;
+        margin: 0 auto 30px auto;
+        line-height: 1.6;
+    }
+
+    .cta-buttons {
+        display: flex;
+        gap: 20px;
+        justify-content: center;
+    }
+
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+        margin-top: 40px;
+    }
+
+    .feature-card {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        text-align: center;
+        transition: transform 0.3s;
+    }
+
+    .feature-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .feature-card i {
+        font-size: 2.5em;
+        color: var(--primary-color);
+        margin-bottom: 20px;
+    }
+
+    .feature-card h3 {
+        color: var(--text-color);
+        margin-bottom: 15px;
+    }
+
+    .feature-card p {
+        color: var(--light-text);
+        line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+        .hero-section h1 {
+            font-size: 2em;
+        }
+
+        .hero-text {
+            font-size: 1.1em;
+        }
+
+        .features-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %} 

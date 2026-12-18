@@ -1,0 +1,460 @@
+{% extends "base.html" %}
+
+{% block title %}Yoga Exercises - MindCare{% endblock %}
+
+{% block content %}
+<div class="yoga-container">
+    <div class="page-header">
+        <h1><i class="fas fa-spa"></i> Yoga & Mindfulness</h1>
+        <p class="subtitle">Exercises for your body and mind</p>
+    </div>
+
+    <div class="intro-section">
+        <h2>Benefits of Yoga for Mental Health</h2>
+        <p>Yoga combines physical postures, breathing exercises, and meditation to improve both physical and mental wellbeing. Regular practice has been shown to reduce stress, anxiety, and depression while improving focus, sleep quality, and overall resilience.</p>
+    </div>
+
+    <div class="exercise-section">
+        <h2>Beginner-Friendly Yoga Poses</h2>
+        <div class="exercise-grid">
+            <div class="exercise-card">
+                <div class="exercise-image">
+                    <img src="{{ url_for('static', filename='images/childs_pose.jpg') }}" alt="Child's Pose">
+                </div>
+                <div class="exercise-content">
+                    <h3>Child's Pose (Balasana)</h3>
+                    <p class="difficulty">Difficulty: Easy</p>
+                    <div class="benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Relieves stress and anxiety</li>
+                            <li>Calms the nervous system</li>
+                            <li>Gently stretches the back</li>
+                        </ul>
+                    </div>
+                    <div class="instructions">
+                        <h4>How to do it:</h4>
+                        <ol>
+                            <li>Kneel on the floor with toes together and knees hip-width apart</li>
+                            <li>Exhale and lower your torso between your knees</li>
+                            <li>Extend your arms forward or alongside your body</li>
+                            <li>Hold for 30 seconds to a few minutes, breathing deeply</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-image">
+                    <img src="{{ url_for('static', filename='images/cobra_pose.jpg') }}" alt="Cobra Pose">
+                </div>
+                <div class="exercise-content">
+                    <h3>Cobra Pose (Bhujangasana)</h3>
+                    <p class="difficulty">Difficulty: Moderate</p>
+                    <div class="benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Strengthens the spine</li>
+                            <li>Opens chest and improves breathing</li>
+                            <li>Reduces stress and fatigue</li>
+                        </ul>
+                    </div>
+                    <div class="instructions">
+                        <h4>How to do it:</h4>
+                        <ol>
+                            <li>Lie face down with palms by shoulders and elbows close to body</li>
+                            <li>Press the tops of feet and thighs into the floor</li>
+                            <li>On an inhale, straighten arms to lift chest off the floor</li>
+                            <li>Keep shoulders relaxed and gaze forward</li>
+                            <li>Hold for 15-30 seconds, breathing normally</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="exercise-card">
+                <div class="exercise-image">
+                    <img src="{{ url_for('static', filename='images/downward_dog.jpg') }}" alt="Downward Dog">
+                </div>
+                <div class="exercise-content">
+                    <h3>Downward Dog (Adho Mukha Svanasana)</h3>
+                    <p class="difficulty">Difficulty: Moderate</p>
+                    <div class="benefits">
+                        <h4>Benefits:</h4>
+                        <ul>
+                            <li>Strengthens arms, shoulders, and legs</li>
+                            <li>Stretches hamstrings, calves and spine</li>
+                            <li>Calms the mind and relieves stress</li>
+                        </ul>
+                    </div>
+                    <div class="instructions">
+                        <h4>How to do it:</h4>
+                        <ol>
+                            <li>Start on hands and knees with wrists under shoulders</li>
+                            <li>Tuck toes and lift hips up and back</li>
+                            <li>Straighten legs as much as comfortable (slight bend is ok)</li>
+                            <li>Press chest toward thighs and heels toward floor</li>
+                            <li>Hold for 1-3 minutes, breathing deeply</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mindfulness-section">
+        <h2>Simple Mindfulness Practices</h2>
+        <div class="mindfulness-exercises">
+            <div class="mindfulness-card">
+                <div class="mindfulness-icon">
+                    <i class="fas fa-lungs"></i>
+                </div>
+                <h3>Deep Breathing</h3>
+                <div class="mindfulness-content">
+                    <p>A simple yet powerful practice to reduce stress and increase oxygen flow.</p>
+                    <div class="practice-steps">
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Find a comfortable seated position</li>
+                            <li>Place one hand on your chest and one on your abdomen</li>
+                            <li>Inhale slowly through your nose for 4 counts</li>
+                            <li>Hold your breath for 2 counts</li>
+                            <li>Exhale slowly through your mouth for 6 counts</li>
+                            <li>Repeat for 5-10 minutes daily</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mindfulness-card">
+                <div class="mindfulness-icon">
+                    <i class="fas fa-dumbbell"></i>
+                </div>
+                <h3>Mindful Movement</h3>
+                <div class="mindfulness-content">
+                    <p>Combine gentle physical activity with mental awareness for full-body benefits.</p>
+                    <div class="practice-steps">
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Choose a simple movement like gentle stretching</li>
+                            <li>Perform each movement slowly and with intention</li>
+                            <li>Focus on the sensations in your muscles and joints</li>
+                            <li>Notice your breathing as you move</li>
+                            <li>When your mind wanders, gently bring it back to your body</li>
+                            <li>Practice for 10-15 minutes</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mindfulness-card">
+                <div class="mindfulness-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Body Scan Meditation</h3>
+                <div class="mindfulness-content">
+                    <p>Systematically check in with each part of your body to release tension and increase awareness.</p>
+                    <div class="practice-steps">
+                        <h4>Steps:</h4>
+                        <ol>
+                            <li>Lie down in a comfortable position</li>
+                            <li>Close your eyes and take a few deep breaths</li>
+                            <li>Starting at your toes, bring awareness to each body part</li>
+                            <li>Notice any sensations without judgment</li>
+                            <li>Consciously relax each area before moving to the next</li>
+                            <li>Continue up through your entire body</li>
+                            <li>Practice for 10-20 minutes</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="resources-section">
+        <h2>Additional Resources</h2>
+        <div class="resources-grid">
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-video"></i>
+                </div>
+                <h3>Recommended Videos</h3>
+                <ul class="resource-links">
+                    <li><a href="https://www.youtube.com/user/yogawithadriene" target="_blank">Yoga with Adriene</a> - Beginner-friendly yoga practices</li>
+                    <li><a href="https://www.youtube.com/c/Goodful" target="_blank">Goodful</a> - Quick mindfulness practices</li>
+                    <li><a href="https://www.youtube.com/c/PsycheTruth" target="_blank">PsycheTruth</a> - Yoga for stress relief</li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <h3>Recommended Blogs</h3>
+                <ul class="resource-links">
+                    <li><a href="https://heartitout.in/blogs/?srsltid=AfmBOopxKj4G5G2C4HDktK0UjVecguhM6a0lz20Ok46dW3IJCz-cg8Ht" target="_blank">Heart it out</a></li>
+                    <li><a href="https://www.rethink.org/news-and-stories/blogs/" target="_blank">Rethink Mental Illness</a></li>
+                    <li><a href="https://www.thelivelovelaughfoundation.org/blog?page_no=1&category=" target="_blank">Live Love Laugh</a></li>
+                </ul>
+            </div>
+
+            <div class="resource-card">
+                <div class="resource-icon">
+                    <i class="fas fa-mobile-alt"></i>
+                </div>
+                <h3>Helpful Apps</h3>
+                <ul class="resource-links">
+                    <li><a href="https://www.headspace.com/" target="_blank">Headspace</a> - Guided meditation and mindfulness</li>
+                    <li><a href="https://www.downdogapp.com/" target="_blank">Down Dog</a> - Customizable yoga practices</li>
+                    <li><a href="https://insighttimer.com/" target="_blank">Insight Timer</a> - Free meditation app</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .yoga-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        color: var(--primary-color);
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        color: var(--text-color);
+        font-size: 1.2rem;
+    }
+
+    .intro-section {
+        background-color: white;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        margin-bottom: 40px;
+    }
+
+    .intro-section h2 {
+        color: var(--primary-color);
+        margin-bottom: 15px;
+    }
+
+    .intro-section p {
+        line-height: 1.6;
+        color: var(--text-color);
+    }
+
+    .exercise-section, 
+    .mindfulness-section,
+    .resources-section {
+        margin-bottom: 50px;
+    }
+
+    .exercise-section h2,
+    .mindfulness-section h2,
+    .resources-section h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        color: var(--primary-color);
+    }
+
+    .exercise-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 30px;
+    }
+
+    .exercise-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .exercise-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .exercise-image {
+        height: 200px;
+        overflow: hidden;
+    }
+
+    .exercise-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+
+    .exercise-card:hover .exercise-image img {
+        transform: scale(1.05);
+    }
+
+    .exercise-content {
+        padding: 20px;
+    }
+
+    .exercise-content h3 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .difficulty {
+        color: var(--secondary-color);
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .benefits, .instructions {
+        margin-bottom: 15px;
+    }
+
+    .benefits h4, .instructions h4 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .benefits ul, .instructions ol {
+        padding-left: 20px;
+        color: var(--text-color);
+    }
+
+    .benefits li, .instructions li {
+        margin-bottom: 5px;
+    }
+
+    .mindfulness-exercises {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .mindfulness-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .mindfulness-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .mindfulness-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .mindfulness-card h3 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .mindfulness-content p {
+        color: var(--text-color);
+        margin-bottom: 15px;
+    }
+
+    .practice-steps h4 {
+        color: var(--primary-color);
+        margin-bottom: 10px;
+    }
+
+    .practice-steps ol {
+        padding-left: 20px;
+        color: var(--text-color);
+    }
+
+    .practice-steps li {
+        margin-bottom: 5px;
+    }
+
+    .resources-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 30px;
+    }
+
+    .resource-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        padding: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .resource-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .resource-icon {
+        font-size: 2.5rem;
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .resource-card h3 {
+        color: var(--primary-color);
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .resource-links {
+        list-style-type: none;
+        padding: 0;
+    }
+
+    .resource-links li {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #f0f0f0;
+    }
+
+    .resource-links li:last-child {
+        margin-bottom: 0;
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+
+    .resource-links a {
+        color: var(--primary-color);
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+    .resource-links a:hover {
+        color: var(--primary-dark);
+        text-decoration: underline;
+    }
+
+    @media (max-width: 768px) {
+        .exercise-grid,
+        .mindfulness-exercises,
+        .resources-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
