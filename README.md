@@ -48,8 +48,8 @@ GEMINI_MODEL=gemini-3.1-flash-lite-preview
 
 Run Locally
 1.Clone the repository:
-git clone <YOUR_GITHUB_REPO_URL>
-cd <YOUR_REPO_FOLDER>
+git clone https://github.com/tanvie029-cpu/MindCare.git
+cd MindCare
 2.Create and activate a virtual environment:
 python -m venv venv
 # Windows:
